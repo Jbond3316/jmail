@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jmail — Webmail</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div id="app">
+        <!-- ============================================================
+             LOGIN
+             ============================================================ -->
+        <section id="login-view" class="view">
+            <div class="login-card">
+                <h1>jmail</h1>
+                <p class="muted">Sign in to your IMAP/SMTP mailbox.</p>
+
+                <form id="login-form" autocomplete="on">
+                    <label>
+                        Email address
+                        <input type="email" name="email" id="login-email" required autocomplete="username" />
+                    </label>
+                    <label>
+                        Password / app password
+                        <input type="password" name="password" required autocomplete="current-password" />
+                    </label>
+                    <label>
+                        Display name (optional)
+                        <input type="text" name="displayName" placeholder="Jane Doe" />
+                    </label>
+
+                    <details id="advanced">
+                        <summary>Server settings</summary>
+                        <div class="grid">
+                            <label>
+                                IMAP host
+                                <input type="text" name="imapHost" />
+                            </label>
+                            <label>
+                                IMAP port
+                                <input type="number" name="imapPort" value="993" />
+                            </label>
+                            <label class="checkbox">
+                                <input type="checkbox" name="imapSsl" checked />
+                                IMAP SSL/TLS
+                            </label>
+                            <label>
+                                SMTP host
+                                <input type="text" name="smtpHost" />
+                            </label>
+                            <label>
+                                SMTP port
+                                <input type="number" name="smtpPort" value="587" />
+                            </label>
+                            <label class="checkbox">
+                                <input type="checkbox" name="smtpStartTls" checked />
+                                SMTP STARTTLS
+                            </label>
+                        </div>
+                        <p class="muted small">
+                            Server settings auto-fill for known providers (Gmail, Outlook, Yahoo, iCloud, Zoho, Fastmail, AOL).
+                        </p>
+                    </details>
+
+                    <button type="submit" class="btn btn-primary">Sign in</button>
+                    <p id="login-error" class="error" hidden></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             MAILBOX
+             ============================================================ -->
+        <section id="mailbox-view" class="view" hidden>
+            <header class="topbar">
+                <h1>jmail</h1>
+                <div class="topbar-right">
+                    <span id="who" class="muted"></span>
+                    <button id="compose-btn" class="btn btn-primary">Compose</button>
+                    <button id="refresh-btn" class="btn">Refresh</button>
+                    <button id="logout-btn" class="btn btn-ghost">Sign out</button>
+                </div>
+            </header>
+
+            <main class="layout">
+                <aside class="sidebar">
+                    <h2>Folders</h2>
+                    <ul id="folders" class="folder-list"></ul>
+                </aside>
+
+                <section class="message-list-pane">
+                    <div class="list-header">
+                        <span id="folder-name">INBOX</span>
+                        <span id="list-status" class="muted small"></span>
+                    </div>
+                    <ul id="messages" class="message-list"></ul>
+                </section>
+
+                <section id="reader-pane" class="reader-pane">
+                    <div class="reader-empty muted">Select a message to read.</div>
+                </section>
+            </main>
+        </section>
+
+        <!-- ============================================================
+             COMPOSE MODAL
+             ============================================================ -->
+        <div id="compose-modal" class="modal" hidden>
+            <div class="modal-backdrop" data-close></div>
+            <div class="modal-window">
+                <header>
+                    <h2>New message</h2>
+                    <button class="btn btn-ghost" data-close>&times;</button>
+                </header>
+                <form id="compose-form">
+                    <label>
+                        To
+                        <input type="text" name="to" required placeholder="alice@example.com, bob@example.com" />
+                    </label>
+                    <label>
+                        Cc
+                        <input type="text" name="cc" />
+                    </label>
+                    <label>
+                        Bcc
+                        <input type="text" name="bcc" />
+                    </label>
+                    <label>
+                        Subject
+                        <input type="text" name="subject" />
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" name="html" />
+                        Send as HTML
+                    </label>
+                    <label class="grow">
+                        Body
+                        <textarea name="body" rows="14"></textarea>
+                    </label>
+                    <footer>
+                        <p id="compose-error" class="error" hidden></p>
+                        <div>
+                            <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+                            <button type="submit" class="btn btn-primary">Send</button>
+                        </div>
+                    </footer>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
